@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swetha — AI &amp; Data Science Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio website for Swetha, B.Tech Artificial Intelligence and Data Science student at VSB Engineering College."
+    />
+    <meta property="og:title" content="Swetha — AI &amp; Data Science Portfolio" />
+    <meta
+      property="og:description"
+      content="Personal portfolio website for Swetha, B.Tech Artificial Intelligence and Data Science student at VSB Engineering College."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="#home" class="brand-wordmark" id="header-brand">Swetha</a>
+
+        <!-- Zone 2: Primary Navigation Links + All Sections Menu -->
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <ul class="nav-list" id="desktop-nav-list"></ul>
+          <div class="sections-dropdown-wrap">
+            <button
+              type="button"
+              class="nav-dropdown-trigger"
+              id="sections-menu-btn"
+              aria-expanded="false"
+              aria-controls="sections-dropdown-menu"
+            >
+              <span>All Sections</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sections-dropdown" id="sections-dropdown-menu" hidden>
+              <ul class="dropdown-list" id="dropdown-nav-list"></ul>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Zone 3: Mobile Menu Trigger -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <ul class="mobile-nav-list" id="mobile-nav-list"></ul>
+      </nav>
+    </header>
+
+    <!-- Main Portfolio Content -->
+    <main id="main-content">
+      <div id="portfolio-root"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer"></footer>
+
+    <!-- Back to Top Button -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top-btn"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- Media / Certificate Preview Modal -->
+    <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+      <div class="preview-dialog">
+        <div class="preview-dialog-header">
+          <h3 id="preview-modal-title">Preview</h3>
+          <button type="button" class="icon-btn" id="close-preview-btn" aria-label="Close preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="preview-dialog-body" id="preview-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
