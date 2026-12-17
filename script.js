@@ -942,26 +942,62 @@
     feedback.appendChild(box);
   }
 
-  async function sendViaClientEmailJs(payload) {
+  function isConfiguredValue(val) {
+    if (!val || typeof val !== "string") return false;
+    const trimmed = val.trim();
+    return Boolean(trimmed) && trimmed.indexOf("YOUR_EMAILJS_") !== 0;
+  }
+
+  function hasConfiguredEmailJs() {
     const cfg = (state.contact && state.contact.emailjs) || {};
-    if (!cfg.serviceId || !cfg.templateId || !cfg.publicKey) {
+    return (
+      isConfiguredValue(cfg.serviceId) &&
+      isConfiguredValue(cfg.templateId) &&
+      isConfiguredValue(cfg.publicKey)
+    );
+  }
+
+  async function sendViaClientEmailJs(payload) {
+    if (!hasConfiguredEmailJs()) {
       return false;
     }
+    const cfg = state.contact.emailjs;
+    const templateParams = {
+      name: payload.name,
+      email: payload.email,
+      user_name: payload.name,
+      user_email: payload.email,
+      from_name: payload.name,
+      from_email: payload.email,
+      reply_to: payload.email,
+      subject: payload.subject,
+      title: payload.subject,
+      message: payload.message,
+      to_email: (state.contact && state.contact.email) || ""
+    };
+
+    if (window.emailjs && typeof window.emailjs.send === "function") {
+      try {
+        const sdkRes = await window.emailjs.send(
+          cfg.serviceId.trim(),
+          cfg.templateId.trim(),
+          templateParams,
+          { publicKey: cfg.publicKey.trim() }
+        );
+        return Boolean(sdkRes && sdkRes.status >= 200 && sdkRes.status < 300);
+      } catch (_sdkErr) {
+        return false;
+      }
+    }
+
     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        service_id: cfg.serviceId,
-        template_id: cfg.templateId,
-        user_id: cfg.publicKey,
-        template_params: {
-          from_name: payload.name,
-          from_email: payload.email,
-          reply_to: payload.email,
-          subject: payload.subject,
-          message: payload.message,
-          to_email: (state.contact && state.contact.email) || ""
-        }
+        service_id: cfg.serviceId.trim(),
+        template_id: cfg.templateId.trim(),
+        user_id: cfg.publicKey.trim(),
+        template_params: templateParams
       })
     });
     return res.ok;
@@ -1001,7 +1037,14 @@
       !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Please enter a valid email address." : ""
     );
     setErr("err-contact-subject", subject.length < 2 ? "Please select or enter a subject." : "");
-    setErr("err-contact-message", message.length < 10 ? "Please enter a message (at least 10 characters)." : "");
+    setErr(
+      "err-contact-message",
+      message.length === 0
+        ? "Please enter your message."
+        : message.length < 5
+        ? "Please enter a message (at least 5 characters)."
+        : ""
+    );
 
     if (hasError) {
       if (feedback) {
@@ -1023,6 +1066,23 @@
     const FAILURE_TEXT = "Message could not be sent. Please try again or contact me directly through email.";
 
     try {
+      if (hasConfiguredEmailJs()) {
+        const sentEmailJs = await sendViaClientEmailJs({
+          name: name,
+          email: email,
+          subject: subject,
+          message: message
+        });
+        if (sentEmailJs) {
+          if (formEl && typeof formEl.reset === "function") formEl.reset();
+          showContactFeedback(true, SUCCESS_TEXT);
+          showToast("Message sent successfully.");
+        } else {
+          showContactFeedback(false, FAILURE_TEXT);
+        }
+        return;
+      }
+
       const endpoint = new URL("api/contact", document.baseURI).href;
       const res = await fetch(endpoint, {
         method: "POST",
@@ -1044,39 +1104,8 @@
         return;
       }
 
-      if (res.status === 404 || res.status === 405) {
-        const sentClientSide = await sendViaClientEmailJs({
-          name: name,
-          email: email,
-          subject: subject,
-          message: message
-        });
-        if (sentClientSide) {
-          if (formEl && typeof formEl.reset === "function") formEl.reset();
-          showContactFeedback(true, SUCCESS_TEXT);
-          showToast("Message sent successfully.");
-          return;
-        }
-      }
-
       showContactFeedback(false, FAILURE_TEXT);
     } catch (_err) {
-      try {
-        const sentClientSide = await sendViaClientEmailJs({
-          name: name,
-          email: email,
-          subject: subject,
-          message: message
-        });
-        if (sentClientSide) {
-          if (formEl && typeof formEl.reset === "function") formEl.reset();
-          showContactFeedback(true, SUCCESS_TEXT);
-          showToast("Message sent successfully.");
-          return;
-        }
-      } catch (_clientErr) {
-        // Fall through to honest failure notice
-      }
       showContactFeedback(false, FAILURE_TEXT);
     } finally {
       isContactSubmitting = false;

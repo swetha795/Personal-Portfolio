@@ -399,6 +399,11 @@ window.DEFAULT_PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/swetha-sivakumar-271b2336b/",
     github: "https://github.com/swetha795",
     location: "Salem, Tamil Nadu, India",
+    emailjs: {
+      serviceId: "service_jhc4uxu",
+      templateId: "template_sptqsdl",
+      publicKey: "wwiO_GKvus9zKyYZD"
+    },
     formNotice:
       "Thank you for visiting my portfolio! I'm always excited to connect with new people, explore opportunities, and collaborate on innovative ideas. Whether you have a project in mind, an opportunity to share, or simply want to say hello, I'd love to hear from you. Let's connect and create something meaningful together!"
   },
