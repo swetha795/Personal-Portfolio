@@ -908,6 +908,11 @@
     const profileImg = document.getElementById("hero-profile-img");
     if (profileImg) {
       profileImg.addEventListener("error", function () {
+        if (!profileImg.dataset.retried && !profileImg.getAttribute("src").endsWith("images/profile.jpg")) {
+          profileImg.dataset.retried = "true";
+          profileImg.setAttribute("src", "images/profile.jpg");
+          return;
+        }
         const initial = profileImg.getAttribute("data-fallback-initial") || "S";
         const parent = profileImg.parentElement;
         if (!parent) return;
